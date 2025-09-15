@@ -1,0 +1,26 @@
+<h1>Edit Blog</h1>
+
+<%= form_with(model: @blog, local: true) do |f| %>
+  <p>
+    <%= f.label :title %><br>
+    <%= f.text_field :title %>
+  </p>
+
+  <p>
+    <%= f.label :description %><br>
+    <%= f.text_area :description, rows: 8 %>
+  </p>
+
+  <p>
+    <%= f.label :image %><br>
+    <%= f.file_field :image %>
+    <% if @blog.image.attached? %>
+      <p>Current Image:</p>
+      <%= image_tag @blog.image, width: 200 %>
+    <% end %>
+  </p>
+
+  <p>
+    <%= f.submit "Update Blog" %>
+  </p>
+<% end %>

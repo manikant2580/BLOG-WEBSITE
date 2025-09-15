@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>BlogWebsite</title>
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body style="margin:0; font-family:sans-serif;">
+    <header style="background-color:#333; color:white; padding:10px 20px; display:flex; justify-content:space-between; align-items:center;">
+      <!-- Logo -->
+      <div style="font-weight:bold; font-size:1.2em;">
+        <%= link_to "MyBlog", root_path, style: "color:white; text-decoration:none;" %>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav style="display:flex; align-items:center; gap:15px;">
+        <%= link_to "Add Blog", new_blog_path, style: "color:white; text-decoration:none;" %>
+        <%= link_to "Home", root_path, style: "color:white; text-decoration:none;" %>
+        <%= link_to "Service", service_path, style: "color:white; text-decoration:none;" %>
+        <%= link_to "About", about_path, style: "color:white; text-decoration:none;" %>
+        <%= link_to "Contact", contact_path, style: "color:white; text-decoration:none;" %>
+      </nav>
+
+      <!-- Auth Buttons -->
+      <div style="display:flex; gap:10px;">
+        <% if session[:user_id] %>
+          <span style="color:white;">Hello, <%= User.find(session[:user_id]).name %></span>
+          <%= button_to "Logout", logout_path, method: :delete, style: "background-color:#f44336; color:white; border:none; padding:5px 10px; cursor:pointer;" %>
+        <% else %>
+          <%= link_to "Login", login_path, style: "color:white; text-decoration:none; padding:5px 10px; border:1px solid white; border-radius:4px;" %>
+          <%= link_to "Signup", signup_path, style: "color:white; text-decoration:none; padding:5px 10px; border:1px solid white; border-radius:4px;" %>
+        <% end %>
+      </div>
+    </header>
+
+    <main style="padding:20px;">
+      <% if notice %>
+        <p style="color:green;"><%= notice %></p>
+      <% end %>
+      <% if alert %>
+        <p style="color:red;"><%= alert %></p>
+      <% end %>
+
+      <%= yield %>
+    </main>
+  </body>
+</html>

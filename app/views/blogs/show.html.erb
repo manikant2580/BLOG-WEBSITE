@@ -1,0 +1,54 @@
+<h1 style="margin-bottom:20px;"><%= @blog.title %></h1>
+
+<div style="display:flex; gap:20px; align-items:flex-start; margin-bottom:20px; flex-wrap:wrap;">
+  <!-- Left: Description -->
+  <div style="flex:1; min-width:300px;">
+    <h2 style="margin-bottom:10px; font-size:20px; font-weight:bold;">Description</h2>
+    <p style="font-size:16px; line-height:1.6; color:#333;">
+      <%= @blog.description %>
+    </p>
+
+    <!-- Like/Unlike Button -->
+    <% if logged_in? %>
+      <div style="margin-top:20px; margin-bottom:10px;">
+        <% if @blog.liked_by?(current_user) %>
+          <%= button_to "Unlike (#{@blog.likes.count})", blog_like_path(@blog),
+              method: :delete,
+              style: "margin-right:10px; padding:8px 16px; background:#ffc107; color:#111; border-radius:5px; text-decoration:none;" %>
+        <% else %>
+          <%= button_to "Like (#{@blog.likes.count})", blog_like_path(@blog),
+              method: :post,
+              style: "margin-right:10px; padding:8px 16px; background:#28a745; color:#fff; border-radius:5px; text-decoration:none;" %>
+        <% end %>
+      </div>
+    <% else %>
+      <p style="margin-top:20px; font-size:14px; color:#666;">
+        👍 <%= @blog.likes.count %> likes
+      </p>
+    <% end %>
+
+    <!-- Edit/Delete Buttons: only for logged-in owner -->
+    <% if logged_in? && current_user == @blog.user %>
+      <div style="margin-top:10px;">
+        <%= link_to "Edit", edit_blog_path(@blog), 
+                    style: "margin-right:10px; padding:8px 16px; background:#007bff; color:#fff; border-radius:5px; text-decoration:none;" %>
+
+        <%= link_to "Delete", blog_path(@blog), 
+                    method: :delete, 
+                    data: { confirm: "Are you sure?" }, 
+                    style: "padding:8px 16px; background:#dc3545; color:#fff; border-radius:5px; text-decoration:none;" %>
+      </div>
+    <% end %>
+  </div>
+
+  <!-- Right: Image -->
+  <div style="flex:1; min-width:300px;">
+    <% if @blog.image.attached? %>
+      <%= image_tag url_for(@blog.image), style: "width:100%; max-height:400px; object-fit:cover; border-radius:6px;" %>
+    <% else %>
+      <div style="width:100%; height:300px; background:#f0f0f0; display:flex; align-items:center; justify-content:center; border-radius:6px;">
+        <p>No image uploaded</p>
+      </div>
+    <% end %>
+  </div>
+</div>
